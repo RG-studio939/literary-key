@@ -1,0 +1,26 @@
+{
+  "설명": "생성기와 공격기 설정. API 키는 이 파일에 적지 말고 api_key_file이 가리키는 파일에 둔다.",
+  "generator": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "api_key_file": "api_key.txt",
+    "max_retries": 3,
+    "judge": true,
+    "timeout_sec": 120,
+    "judge_rounds": 2,
+    "judge_rounds 설명": "심사에서 지적받으면 그 단계부터 다시 쓰는 횟수. 0이면 기록만 하고 다시 쓰지 않음"
+  },
+  "attacker": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "api_key_file": "api_key.txt",
+    "비고": "저렴한 등급으로 우선 시작. 같은 API 키 사용. 약한 공격자는 문학 자물쇠를 실제보다 강하게 보이게 하므로, 결론 전에 더 강한 모델로도 확인할 것.",
+    "timeout_sec": 180
+  },
+  "prompt_version": "g3",
+  "runs_dir": "runs",
+  "grader": {
+    "model": "",
+    "비고": "공격자의 답을 DB 항목에 맞출 때 쓰는 채점 보조 AI. 비워 두면 생성용 모델을 씀. 정답은 보여 주지 않음."
+  }
+}

@@ -1,0 +1,9 @@
+api_key.txt
+runs/
+*.locked
+*.opened
+__pycache__/
+
+.env
+*.pdf.tmp
+예시_보고서_*.html
