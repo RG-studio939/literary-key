@@ -13,6 +13,7 @@
 }
 
 *{box-sizing:border-box}
+[hidden]{display:none !important}  /* display:flex 등 클래스가 hidden을 덮어쓰지 않게 */
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
