@@ -1,0 +1,8 @@
+api_key.txt
+runs/
+*.locked
+*.opened
+__pycache__/
+tests/
+.git/
+*.html
