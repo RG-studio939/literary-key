@@ -8,6 +8,8 @@
   --seal:#C23B2E;        /* 낙관(인장) 붉은색 */
   --seal-ink:#A82E23;
   --line:#E3DDCE;
+  --w:680px;        /* 모든 블록 공통 폭 */
+  --pad:28px;       /* 좌우 공통 여백 */
 }
 
 *{box-sizing:border-box}
@@ -20,10 +22,10 @@ body{
   line-height:1.65;
   font-size:16px;
 }
-main{max-width:720px;margin:0 auto;padding:0 24px 64px}
+main{max-width:var(--w);margin:0 auto;padding:0 var(--pad) 64px}
 
 /* ------------ 헤더 ------------ */
-.site{max-width:720px;margin:0 auto;padding:48px 24px 20px}
+.site{max-width:var(--w);margin:0 auto;padding:48px var(--pad) 20px}
 .brand{display:flex;gap:18px;align-items:center}
 .seal{
   flex:none;
@@ -49,7 +51,7 @@ h1{
 
 /* ------------ 탭 ------------ */
 .tabs{
-  max-width:720px;margin:0 auto;padding:0 24px;
+  max-width:var(--w);margin:0 auto;padding:0 var(--pad);
   display:flex;gap:4px;
   border-bottom:2px solid var(--line);
 }
@@ -72,7 +74,7 @@ h1{
 .lead{color:var(--muted);margin:0 0 24px;max-width:60ch}
 
 /* ------------ 폼 ------------ */
-.form{display:flex;flex-direction:column;gap:20px;max-width:480px}
+.form{display:flex;flex-direction:column;gap:20px}
 .field{display:flex;flex-direction:column;gap:7px}
 .label{font-size:14px;font-weight:700;color:var(--ink)}
 input[type=file],input[type=text],select{
@@ -158,7 +160,7 @@ input::file-selector-button{
 .notice.err{background:var(--seal)}
 
 /* ------------ 푸터 ------------ */
-.site-foot{max-width:720px;margin:0 auto;padding:28px 24px 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.site-foot{max-width:var(--w);margin:0 auto;padding:28px var(--pad) 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 
 /* ------------ 반응형 ------------ */
 @media (max-width:560px){
