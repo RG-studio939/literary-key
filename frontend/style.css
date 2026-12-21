@@ -26,7 +26,7 @@ main{max-width:var(--w);margin:0 auto;padding:0 var(--pad) 64px}
 
 /* ------------ 헤더 ------------ */
 .site{max-width:var(--w);margin:0 auto;padding:48px var(--pad) 20px}
-.brand{display:flex;gap:18px;align-items:center}
+.brand{display:flex;gap:18px;align-items:center;justify-content:center}
 .seal{
   flex:none;
   width:56px;height:56px;
@@ -52,7 +52,7 @@ h1{
 /* ------------ 탭 ------------ */
 .tabs{
   max-width:var(--w);margin:0 auto;padding:0 var(--pad);
-  display:flex;gap:4px;
+  display:flex;gap:4px;justify-content:flex-end;
   border-bottom:2px solid var(--line);
 }
 .tab{
@@ -99,6 +99,7 @@ input::file-selector-button{
   border-radius:7px;padding:12px 22px;border:1.5px solid transparent;
 }
 .btn-seal{background:var(--seal);color:#F7F4EC;align-self:flex-start}
+.form .btn-seal{align-self:flex-end}
 .btn-seal:hover{background:var(--seal-ink)}
 .btn-seal:active{transform:translateY(1px)}
 .btn-ghost{background:none;border-color:var(--line);color:var(--ink);padding:9px 14px;font-size:14px}
