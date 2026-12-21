@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문학 자물쇠</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="notice" class="notice" hidden></div>
+
+  <header class="site">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">印</span>
+      <div>
+        <h1>문학 자물쇠</h1>
+        <p class="tagline">문장의 변형 경로를 열쇠로 삼아 파일을 잠급니다</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-tab="lock" role="tab">잠그기</button>
+    <button class="tab" data-tab="unlock" role="tab">열기</button>
+    <button class="tab" data-tab="riddle" role="tab">수수께끼 보기</button>
+  </nav>
+
+  <main>
+    <!-- 잠그기 -->
+    <section class="panel is-active" id="panel-lock">
+      <p class="lead">파일을 올리면 문학 경로로 잠그고, 열쇠와 공개 문장(수수께끼)을 돌려드립니다. 열쇠를 아는 사람만 열 수 있습니다.</p>
+      <form id="lock-form" class="form">
+        <label class="field">
+          <span class="label">잠글 파일</span>
+          <input type="file" name="file" id="lock-file" required>
+        </label>
+        <label class="field">
+          <span class="label">변형 방식</span>
+          <select name="mode" id="lock-mode">
+            <option value="">자동 (주사위)</option>
+            <option value="forward">순행 — 평범한 문장에 법칙을 입힘</option>
+            <option value="backward">역행 — 원문에서 법칙을 벗김</option>
+            <option value="mixed">혼합 — 법칙을 섞음</option>
+          </select>
+        </label>
+        <button class="btn btn-seal" type="submit">파일 잠그기</button>
+      </form>
+
+      <div class="progress" id="lock-progress" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="lock-progress-text">문장을 짓는 중입니다…</span>
+      </div>
+
+      <article class="result manuscript" id="lock-result" hidden>
+        <p class="result-kicker">잠긴 파일에 붙는 공개 문장</p>
+        <blockquote class="riddle-text" id="lock-public"></blockquote>
+        <div class="keybox">
+          <span class="label">받는 사람에게만 전하는 열쇠</span>
+          <div class="keyrow">
+            <code id="lock-key"></code>
+            <button type="button" class="btn btn-ghost" id="lock-copy">복사</button>
+          </div>
+          <p class="meta" id="lock-meta"></p>
+        </div>
+        <button type="button" class="btn btn-seal" id="lock-download">잠긴 파일 내려받기</button>
+      </article>
+    </section>
+
+    <!-- 열기 -->
+    <section class="panel" id="panel-unlock">
+      <p class="lead">잠긴 파일과 열쇠를 넣으면 원래 파일로 되돌립니다.</p>
+      <form id="unlock-form" class="form">
+        <label class="field">
+          <span class="label">잠긴 파일 (.locked)</span>
+          <input type="file" name="file" id="unlock-file" required>
+        </label>
+        <label class="field">
+          <span class="label">열쇠</span>
+          <input type="text" name="key" id="unlock-key" placeholder="v1-…" autocomplete="off" required>
+        </label>
+        <button class="btn btn-seal" type="submit">파일 열기</button>
+      </form>
+      <div class="progress" id="unlock-progress" hidden>
+        <span class="spinner" aria-hidden="true"></span><span>여는 중…</span>
+      </div>
+      <p class="done" id="unlock-done" hidden></p>
+    </section>
+
+    <!-- 수수께끼 -->
+    <section class="panel" id="panel-riddle">
+      <p class="lead">잠긴 파일에 붙은 공개 문장만 읽습니다. 이 문장으로는 열쇠를 만들 수 없습니다.</p>
+      <form id="riddle-form" class="form">
+        <label class="field">
+          <span class="label">잠긴 파일 (.locked)</span>
+          <input type="file" name="file" id="riddle-file" required>
+        </label>
+        <button class="btn btn-seal" type="submit">수수께끼 보기</button>
+      </form>
+      <article class="result manuscript" id="riddle-result" hidden>
+        <blockquote class="riddle-text" id="riddle-public"></blockquote>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span>문학 자물쇠 · 포트폴리오 데모</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

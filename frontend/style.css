@@ -1,0 +1,169 @@
+:root{
+  --paper:#F7F4EC;
+  --paper-2:#FBF9F3;
+  --ink:#1B1B19;
+  --muted:#6B6B63;
+  --grid:#CBD8CE;        /* 원고지 격자 (옅음) */
+  --grid-2:#A8C0B0;      /* 원고지 격자 (진함) */
+  --seal:#C23B2E;        /* 낙관(인장) 붉은색 */
+  --seal-ink:#A82E23;
+  --line:#E3DDCE;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans KR",system-ui,sans-serif;
+  line-height:1.65;
+  font-size:16px;
+}
+main{max-width:720px;margin:0 auto;padding:0 24px 64px}
+
+/* ------------ 헤더 ------------ */
+.site{max-width:720px;margin:0 auto;padding:48px 24px 20px}
+.brand{display:flex;gap:18px;align-items:center}
+.seal{
+  flex:none;
+  width:56px;height:56px;
+  display:grid;place-items:center;
+  background:var(--seal);
+  color:#F7F4EC;
+  font-family:"Noto Serif KR",serif;
+  font-weight:900;font-size:30px;
+  border-radius:8px;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);
+  transform:rotate(-3deg);
+}
+h1{
+  font-family:"Noto Serif KR",serif;
+  font-weight:900;
+  font-size:40px;
+  letter-spacing:.04em;
+  margin:0;
+  line-height:1.1;
+}
+.tagline{margin:4px 0 0;color:var(--muted);font-size:15px}
+
+/* ------------ 탭 ------------ */
+.tabs{
+  max-width:720px;margin:0 auto;padding:0 24px;
+  display:flex;gap:4px;
+  border-bottom:2px solid var(--line);
+}
+.tab{
+  appearance:none;border:0;background:none;cursor:pointer;
+  font-family:inherit;font-size:16px;font-weight:500;color:var(--muted);
+  padding:14px 18px;position:relative;
+}
+.tab:hover{color:var(--ink)}
+.tab.is-active{color:var(--ink);font-weight:700}
+.tab.is-active::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;
+  background:var(--seal);
+}
+.tab:focus-visible{outline:2px solid var(--seal);outline-offset:2px;border-radius:4px}
+
+/* ------------ 패널 ------------ */
+.panel{display:none;padding-top:28px}
+.panel.is-active{display:block}
+.lead{color:var(--muted);margin:0 0 24px;max-width:60ch}
+
+/* ------------ 폼 ------------ */
+.form{display:flex;flex-direction:column;gap:20px;max-width:480px}
+.field{display:flex;flex-direction:column;gap:7px}
+.label{font-size:14px;font-weight:700;color:var(--ink)}
+input[type=file],input[type=text],select{
+  font-family:inherit;font-size:15px;color:var(--ink);
+  background:var(--paper-2);
+  border:1.5px solid var(--line);
+  border-radius:7px;
+  padding:11px 13px;
+  width:100%;
+}
+input[type=file]{padding:9px 12px}
+input[type=text]:focus,select:focus{outline:none;border-color:var(--seal)}
+input::file-selector-button{
+  font-family:inherit;font-size:14px;margin-right:12px;
+  border:1.5px solid var(--line);border-radius:6px;
+  background:var(--paper);padding:7px 12px;cursor:pointer;color:var(--ink);
+}
+
+/* ------------ 버튼 ------------ */
+.btn{
+  font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
+  border-radius:7px;padding:12px 22px;border:1.5px solid transparent;
+}
+.btn-seal{background:var(--seal);color:#F7F4EC;align-self:flex-start}
+.btn-seal:hover{background:var(--seal-ink)}
+.btn-seal:active{transform:translateY(1px)}
+.btn-ghost{background:none;border-color:var(--line);color:var(--ink);padding:9px 14px;font-size:14px}
+.btn-ghost:hover{border-color:var(--seal);color:var(--seal)}
+.btn:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+
+/* ------------ 진행 ------------ */
+.progress{display:flex;align-items:center;gap:12px;margin-top:24px;color:var(--muted);font-size:15px}
+.spinner{
+  width:18px;height:18px;flex:none;border-radius:50%;
+  border:2.5px solid var(--grid-2);border-top-color:var(--seal);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation-duration:2s}}
+
+/* ------------ 결과 (원고지) ------------ */
+.result{margin-top:28px}
+.manuscript{
+  background:var(--paper-2);
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  padding:30px 30px 26px;
+  position:relative;
+  /* 원고지 격자 */
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  background-position:-1px -1px;
+}
+.result-kicker{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:700}
+.riddle-text{
+  font-family:"Noto Serif KR",serif;
+  font-weight:500;font-size:23px;line-height:1.9;
+  margin:0;color:var(--ink);
+  text-indent:0;
+  border-left:3px solid var(--seal);
+  padding-left:18px;
+}
+
+/* ------------ 열쇠 ------------ */
+.keybox{margin:24px 0 20px;background:var(--paper);border:1.5px dashed var(--grid-2);border-radius:8px;padding:16px 18px}
+.keyrow{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.keyrow code{
+  font-family:"Noto Serif KR",serif;font-weight:700;font-size:20px;
+  color:var(--seal-ink);letter-spacing:.02em;word-break:break-all;flex:1;min-width:180px;
+}
+.meta{margin:12px 0 0;font-size:13px;color:var(--muted)}
+
+.done{margin-top:24px;font-size:16px;color:var(--ink);font-weight:500}
+.done strong{color:var(--seal-ink)}
+
+/* ------------ 알림 배너 ------------ */
+.notice{
+  background:var(--ink);color:var(--paper);
+  text-align:center;font-size:14px;padding:9px 16px;
+}
+.notice.err{background:var(--seal)}
+
+/* ------------ 푸터 ------------ */
+.site-foot{max-width:720px;margin:0 auto;padding:28px 24px 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+/* ------------ 반응형 ------------ */
+@media (max-width:560px){
+  h1{font-size:32px}
+  .site{padding-top:32px}
+  .riddle-text{font-size:20px}
+  .tab{padding:12px 12px;font-size:15px}
+}
