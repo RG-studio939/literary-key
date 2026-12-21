@@ -46,16 +46,31 @@
 - **키는 result에서 한 번만** 내려주고 서버가 지운다 (키를 가진 사람만 열 수 있다는 모델). *데모 단순화이며, 운영에선 서버가 키를 아예 보관하지 않도록 바꾼다.*
 - OpenAI 키는 엔진 서비스의 환경변수에만.
 
+## 추가 도구
+
+| 도구 | 위치 | 쓰임 |
+|---|---|---|
+| **Swagger/OpenAPI** | `/swagger-ui.html`, 명세 `/v3/api-docs` | API를 눈으로 보고 바로 호출·테스트 |
+| **Actuator + 메트릭** | `/actuator/health`, `/actuator/metrics`, `/actuator/prometheus` | 응답 지연시간·처리량(`http.server.requests`) — 통신 직무 지표 |
+| **Docker Compose** | 루트 `docker-compose.yml` | 엔진+백엔드 한 번에 실행 (6차 밑작업) |
+| **Gradle Wrapper** | `./gradlew` | Gradle 설치 없이 빌드 (버전 8.7 고정) |
+| **컨트롤러 테스트** | `src/test/.../LockControllerTest` | `@WebMvcTest` 슬라이스 테스트 (엔진·DB 없이) |
+
 ## 실행
 
 ```bash
-# 1) 엔진 서비스 먼저 (리포지토리 루트에서)
+# 방법 1) 도커로 한 번에 (엔진 + 백엔드)
+OPENAI_API_KEY=sk-... docker compose up --build
+#   백엔드 http://localhost:8080 · Swagger http://localhost:8080/swagger-ui.html
+
+# 방법 2) 따로 실행
+#   엔진 (리포지토리 루트)
 export OPENAI_API_KEY=sk-...
 uvicorn engine_api:app --host 127.0.0.1 --port 8100
-
-# 2) 백엔드
+#   백엔드
 cd backend
-gradle bootRun        # http://localhost:8080, H2 콘솔 /h2-console
+./gradlew bootRun        # 윈도우: gradlew.bat bootRun
+./gradlew test           # 컨트롤러 테스트
 ```
 
 ## 다음 단계 (4차 · 프론트엔드, 바닐라 JS)

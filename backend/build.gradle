@@ -20,6 +20,12 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.springframework.boot:spring-boot-starter-webflux' // WebClient (엔진 호출)
+
+    // 추가 도구
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'   // Swagger/OpenAPI 문서
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'      // 상태·메트릭
+    implementation 'io.micrometer:micrometer-registry-prometheus'               // 지연시간·처리량 지표
+
     runtimeOnly 'com.h2database:h2'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }

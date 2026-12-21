@@ -20,6 +20,21 @@ spring:
       max-file-size: 20MB
       max-request-size: 20MB
 
-# 파이썬 엔진 서비스 주소 (내부). 배포 때 docker 서비스명으로 바꾼다.
+# 파이썬 엔진 서비스 주소. docker compose에서는 ENGINE_BASE_URL 환경변수로 덮어쓴다.
 engine:
-  base-url: http://127.0.0.1:8100
+  base-url: ${ENGINE_BASE_URL:http://127.0.0.1:8100}
+
+# Actuator: 상태·메트릭·프로메테우스 노출 (지연시간·처리량)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus
+  metrics:
+    tags:
+      application: litkey-backend
+
+# Swagger UI: /swagger-ui.html , 명세: /v3/api-docs
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

@@ -1,0 +1,21 @@
+# 문학 자물쇠 - 엔진 + 백엔드 한 번에 실행
+#   OPENAI_API_KEY=sk-... docker compose up --build
+services:
+  engine:
+    build:
+      context: .
+      dockerfile: Dockerfile.engine
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    expose:
+      - "8100"          # 내부에서만. 바깥에 열지 않는다.
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      - ENGINE_BASE_URL=http://engine:8100
+    ports:
+      - "8080:8080"     # 브라우저가 쓰는 포트
+    depends_on:
+      - engine
