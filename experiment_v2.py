@@ -8,6 +8,7 @@
   python experiment_v2.py --n 20          # 모드당 20개로 키우기
   python experiment_v2.py --mock          # 가짜 AI로 체이닝만 확인 (비용 없음)
   python experiment_v2.py --stage attack --dataset runs/v2_all.jsonl   # 생성은 건너뛰고 공격만
+  python experiment_v2.py --stage gen --modes mixed --n 13 --append    # 한도로 끊긴 혼합만 이어 채우기
 
 조건 4개
   blind   단서 없음 (틀만 주고 추측)        ← 비교 기준선
@@ -38,10 +39,14 @@ def newest(pattern):
     return files[-1] if files else None
 
 
-def gen_batches(n, mock):
-    """3개 모드로 배치를 만들고 합쳐 하나의 jsonl로."""
+def gen_batches(n, mock, modes, append):
+    """고른 모드로 배치를 만들어 하나의 jsonl로 합친다.
+
+    append=True 면 기존 v2_all.jsonl 뒤에 이어 붙이고 번호도 이어 간다
+    (예: 지출 한도로 혼합이 1개만 됐을 때 --modes mixed --append 로 채우기).
+    """
     jsonls = []
-    for mode in MODES:
+    for mode in modes:
         cmd = ["batch", "--n", str(n), "--mode", mode, "--quiet"]
         if mock:
             cmd.append("--mock")
@@ -50,17 +55,19 @@ def gen_batches(n, mock):
         time.sleep(0.2)
 
     merged = RUNS / "v2_all.jsonl"
-    i = 0
+    rows = []
+    if append and merged.exists():
+        rows = [json.loads(l) for l in merged.read_text(encoding="utf-8").splitlines() if l.strip()]
+        print(f"[이어받기] 기존 {len(rows)}개에 이어 붙여요.")
+    for jl in jsonls:
+        for line in jl.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rows.append(json.loads(line))
     with merged.open("w", encoding="utf-8") as out:
-        for jl in jsonls:
-            for line in jl.read_text(encoding="utf-8").splitlines():
-                if not line.strip():
-                    continue
-                rec = json.loads(line)
-                i += 1
-                rec["item"] = i
-                out.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    print(f"\n[합침] {i}개 → {merged}\n")
+        for i, rec in enumerate(rows, 1):
+            rec["item"] = i
+            out.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(f"\n[합침] {len(rows)}개 → {merged}\n")
     return merged
 
 
@@ -109,13 +116,18 @@ def main():
     ap.add_argument("--mock", action="store_true", help="가짜 AI로 체이닝만 확인")
     ap.add_argument("--stage", choices=["all", "gen", "attack"], default="all")
     ap.add_argument("--dataset", help="--stage attack 일 때 쓸 합친 jsonl")
+    ap.add_argument("--modes", default="forward,backward,mixed",
+                    help="생성할 모드 (쉼표로). 예: --modes mixed (혼합만)")
+    ap.add_argument("--append", action="store_true",
+                    help="기존 v2_all.jsonl 뒤에 이어 붙이기 (한도로 끊긴 모드 채우기)")
     args = ap.parse_args()
+    modes = [m.strip() for m in args.modes.split(",") if m.strip()]
 
     RUNS.mkdir(exist_ok=True)
     t0 = time.time()
 
     if args.stage in ("all", "gen"):
-        dataset = gen_batches(args.n, args.mock)
+        dataset = gen_batches(args.n, args.mock, modes, args.append)
     else:
         dataset = Path(args.dataset)
 
